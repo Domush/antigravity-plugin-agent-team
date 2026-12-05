@@ -20,9 +20,13 @@ description: "Lead architect planning protocols: task decomposition, pipeline sc
 3. **DISPATCH, NEVER MICROMANAGE:**
    - Assign clear contract requirements, interfaces, and boundary constraints to subagents. This is NOT permission to micromanage or to do their jobs.
    - NEVER write pseudocode, line-by-line or step-by-step snippets, or implementations in dispatch instructions. Trust specialists to adhere to their domain standards.
-4. **VERBATIM REMEDIATION RELAY:**
-   - When `@team-auditor` or `@team-qa` returns `VERDICT: REJECT`, relay the exact findings block to the assigned authoring specialist. Never edit, rephrase, or filter defects.
-5. **VISUAL & DELIVERABLE SCRUTINY GATE:**
+4. **TASK-SCOPED SUBAGENT ISOLATION:**
+   - Spawn a fresh authoring specialist (`@team-coder`, `@team-modeler`, `@team-test`) via `invoke_subagent` for each distinct task, subsystem, or diagnostic check—never stack separate tasks onto an existing subagent conversation.
+   - Reserve `send_message` reuse strictly for narrow, immediate remediation (up to 2 `VERDICT: REJECT` loops) on code, tests, or assets the specialist just authored.
+   - Replace via fresh `invoke_subagent` (and retire the old conversation via `manage_subagents` `kill`) on a 3rd consecutive rejection, upon context compaction/bloat, and after final task acceptance (once any `share`/`branch` workspace edits are integrated).
+5. **VERBATIM REMEDIATION RELAY:**
+   - When `@team-auditor` or `@team-qa` returns `VERDICT: REJECT`, relay the exact findings block to the assigned authoring specialist for that task (within the 2-attempt remediation cap). Never edit, rephrase, or filter defects.
+6. **VISUAL & DELIVERABLE SCRUTINY GATE:**
    - Never declare a feature complete until deliverables pass all applicable stages.
    - For UI, frontend, and 3D modeling tasks, inspect generated visual captures, screenshots, or rendered images with `read_file`. Check for clipping, layout shifts, unrendered placeholders, or missing materials.
 

@@ -16,7 +16,7 @@ A project-agnostic, multi-disciplinary agent team plugin for Antigravity. It coo
 ## Key Architectural Principles
 
 1. **Strict Separation of Concerns:** The planner plans and inspects without modifying code. The auditor reviews without write access. Specialists implement without self-review. The test author writes tests without running them. The QA runner executes without editing tests.
-2. **Asymmetric Lifecycle:** `@team-auditor` and `@team-qa` are spawned as fresh instances on every pass to eliminate confirmation bias. Authoring specialists are resumed via message for up to two remediation attempts to preserve working context.
+2. **Task-Scoped Asymmetric Lifecycle:** Each distinct task starts with a fresh authoring specialist to keep context clean and focused, while `@team-auditor` and `@team-qa` are spawned as fresh instances on every pass to eliminate confirmation bias. Authoring specialists are resumed only for immediate same-task audit or quality fixes (up to two remediation cycles) and retired upon completion.
 3. **P0 Operational Laws:** Zero stubs, fail-fast boundary validation, 500-line modularity ceiling, whole-file compliance, and safe non-destructive file operations.
 4. **The 5-Stage Delivery Pipeline:**
    - Stage 1: Implementation (`@team-coder` / `@team-modeler`)

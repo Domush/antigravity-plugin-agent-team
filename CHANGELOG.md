@@ -2,6 +2,11 @@
 
 All notable changes to `antigravity-plugin-agent-team` will be documented in this file.
 
+## [1.0.5] - 2026-12-05
+
+### Improvements
+- **Task-Scoped Specialist Lifecycle:** Refined orchestration and governance standards so every distinct task launches a fresh authoring specialist with clean context, reserving specialist resumption strictly for immediate audit and quality remediation loops and retiring completed specialists upon acceptance.
+
 ## [1.0.4] - 2026-11-27
 
 ### Improvements

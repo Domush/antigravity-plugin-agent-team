@@ -13,9 +13,11 @@ description: "Meta-governance taxonomy, subagent lifecycle management, permissio
    - **Authoring Specialists (`@team-coder`, `@team-modeler`):** Focus entirely on their technical domain. Never audit their own deliverables.
    - **Test Author (`@team-test`):** Authors test suites with boundary and negative assertions. Prohibited from running test runners or modifying production code.
    - **QA Runner (`@team-qa`):** Sole runner of automated test suites and visual artifact verifications.
-2. **ASYMMETRIC SUBAGENT LIFECYCLE:**
+2. **TASK-SCOPED ASYMMETRIC LIFECYCLE:**
    - **Fresh Auditor & QA:** Always spawn a new instance of `@team-auditor` and `@team-qa` for each verification pass to avoid confirmation bias.
-   - **Persistent Authoring Specialists:** Resume the existing `@team-coder` or `@team-modeler` via `send_message` for up to 2 remediation cycles so it retains working context. On a 3rd consecutive failure, terminate and spawn a fresh specialist.
+   - **Fresh Specialist Per Distinct Task:** Always spawn a fresh authoring specialist (`@team-coder`, `@team-modeler`, `@team-test`) via `invoke_subagent` for each distinct task, feature, or diagnostic check. Never stack separate or unrelated tasks onto an existing subagent conversation.
+   - **Narrow Remediation Reuse Only:** Resume an authoring specialist via `send_message` *only* for immediate audit/QA `VERDICT: REJECT` remediation on the exact deliverable it just produced, for up to 2 remediation cycles (preserving prompt-cache locality without re-reading unchanged files).
+   - **Compaction & Retirement Guard:** On a 3rd consecutive failure, or if an authoring subagent triggers context compaction or accumulates heavy multi-turn noise, terminate it via `manage_subagents` (`kill`) and spawn a fresh replacement. Retire completed subagents via `manage_subagents` (`kill`) once their task is accepted (after integrating any isolated `share`/`branch` workspace edits).
 3. **VERBATIM FINDINGS RELAY:**
    - When `@team-auditor` or `@team-qa` returns `VERDICT: REJECT`, the planner relays the exact defect list to the authoring agent without rephrasing, diluting, or adding subjective summaries.
 4. **PROMPT CONCISENESS:**

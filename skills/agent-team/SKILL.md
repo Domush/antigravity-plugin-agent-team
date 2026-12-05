@@ -23,28 +23,28 @@ The **Autonomous Agent Team** plugin provides a disciplined, 6-role agent archit
 ## The 5-Stage Delivery Pipeline
 
 ### Stage 1: Implementation
-- `@team-planner` assigns clear contract specifications and constraints to `@team-coder` (for software) or `@team-modeler` (for 3D assets).
-- The authoring specialist implements the complete contract, validates syntax/linting locally, and runs `node scripts/audit-gate.js -f "<files>"`.
+- `@team-planner` spawns a **fresh** authoring specialist (`@team-coder` for software or `@team-modeler` for 3D assets) via `invoke_subagent` for each distinct task or decoupled work stream—never stacking separate tasks onto an existing subagent conversation.
+- `@team-planner` assigns clear contract specifications and constraints; the authoring specialist implements the complete contract, validates syntax/linting locally, and runs `node scripts/audit-gate.js -f "<files>"`.
 
 ### Stage 2: Adversarial Audit
 - `@team-planner` spawns a fresh `@team-auditor`.
 - `@team-auditor` performs a whole-file inspection from line 1 to EOF against `rules/coding-standards.md` or `rules/modeling-standards.md`.
 - If any defect is found: emits `VERDICT: REJECT` with line citations and required fixes.
-- `@team-planner` relays the exact defect report to the authoring specialist via `send_message` (up to 2 remediation attempts).
+- `@team-planner` relays the exact defect report to that task's authoring specialist via `send_message` strictly for same-task remediation (up to 2 attempts; on a 3rd failure or context compaction, retire the specialist via `manage_subagents` `kill` and spawn a fresh replacement).
 
 ### Stage 3: Test Authoring & Test Audit
-- **Stage 3a:** `@team-planner` dispatches `@team-test` to author comprehensive unit, boundary, and negative-path test suites.
-- **Stage 3b:** `@team-planner` spawns a fresh `@team-auditor` to audit the authored tests against `rules/testing-standards.md` (verifying anti-presence rules, edge case coverage, and teardown cleanliness).
+- **Stage 3a:** `@team-planner` spawns a fresh `@team-test` via `invoke_subagent` to author comprehensive unit, boundary, and negative-path test suites for the task.
+- **Stage 3b:** `@team-planner` spawns a fresh `@team-auditor` to audit the authored tests against `rules/testing-standards.md` (verifying anti-presence rules, edge case coverage, and teardown cleanliness), resuming `@team-test` via `send_message` only for immediate same-task test fixes (up to 2 attempts).
 
 ### Stage 4: Quality Assurance Execution
 - `@team-planner` spawns a fresh `@team-qa`.
 - `@team-qa` runs the project's native test runner (`npm test`, `pytest`, `cargo test`, `go test`, `dotnet test`).
-- Enforces the **Zero Warnings Gate**: any compiler warning or unhandled deprecation notice triggers `VERDICT: REJECT`.
+- Enforces the **Zero Warnings Gate**: any compiler warning or unhandled deprecation notice triggers `VERDICT: REJECT` (relayed to the task's authoring specialist within the 2-attempt remediation cap).
 
 ### Stage 5: Acceptance & Visual Scrutiny
 - `@team-planner` inspects deliverable artifacts:
   - For UI / frontend / 3D models: calls `read_file` on screenshots, renders, or visual captures to inspect layout, alignment, and absence of visual artifacts.
-  - Verifies all acceptance criteria before concluding the user task.
+  - Verifies all acceptance criteria and retires finished task subagents via `manage_subagents` (`kill`) (after integrating any isolated workspace edits) before concluding the user task.
 
 ---
 
