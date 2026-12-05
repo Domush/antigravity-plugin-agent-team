@@ -6,7 +6,7 @@ A project-agnostic, multi-disciplinary agent team plugin for Antigravity. It coo
 
 | Agent | Role | Write Access | Primary Standard | Focus Area |
 | :--- | :--- | :--- | :--- | :--- |
-| **`@team-planner`** | Lead Architect | No (Coordination) | `planning-standards.md` | Task decomposition, specialist dispatch, acceptance scrutiny |
+| **`@team-planner`** | Lead Architect | No (Coordination) | `planning-standards.md` | Task decomposition, live progress tracking, specialist dispatch, acceptance scrutiny |
 | **`@team-coder`** | Software Engineer | Yes | `coding-standards.md` | Production code, backend, frontend, APIs, algorithms |
 | **`@team-modeler`** | 3D Asset Specialist | Yes | `modeling-standards.md` | Meshes, manifold topology, UVs, PBR materials, LODs, DCC scripts |
 | **`@team-auditor`** | Adversarial Auditor | No (Strict) | `audit-standards.md` | Read-only static review, contract proof, binary pass/reject |

@@ -9,7 +9,7 @@ description: "Meta-governance taxonomy, subagent lifecycle management, permissio
 
 1. **STRICT SEPARATION OF CONCERNS:**
    - **Architect (`@team-planner`):** Coordinates tasks, selects pipelines, and verifies visual deliverables. Strictly forbidden from writing or editing production source code directly.
-   - **Auditors (`@team-auditor`):** Strictly read-only (`read_file`, `run_command`). Zero file-writing tools. Performs adversarial static checks without patching code.
+   - **Auditors (`@team-auditor`):** Strictly read-only (`read_file`, `run_command`, `update_focus`). Zero file-writing tools. Performs adversarial static checks without patching code.
    - **Authoring Specialists (`@team-coder`, `@team-modeler`):** Focus entirely on their technical domain. Never audit their own deliverables.
    - **Test Author (`@team-test`):** Authors test suites with boundary and negative assertions. Prohibited from running test runners or modifying production code.
    - **QA Runner (`@team-qa`):** Sole runner of automated test suites and visual artifact verifications.
@@ -27,9 +27,9 @@ description: "Meta-governance taxonomy, subagent lifecycle management, permissio
 
 | Role | Tools Declared | Write Access? | Primary Objective |
 | :--- | :--- | :--- | :--- |
-| **`team-planner`** | `invoke_subagent`, `send_message`, `manage_subagents`, `read_file`, `run_command`, `ask_question` | No | Task decomposition, specialist dispatch, visual scrutiny |
-| **`team-coder`** | `read_file`, `edit_file`, `write_file`, `run_command` | Yes | Production software engineering & API development |
-| **`team-modeler`** | `read_file`, `edit_file`, `write_file`, `run_command` | Yes | 3D modeling, topology, UVs, rigging, and DCC scripts |
-| **`team-auditor`** | `read_file`, `run_command` | No (Strict) | Adversarial whole-file static & security audit |
-| **`team-test`** | `read_file`, `edit_file`, `write_file`, `run_command` | Tests Only | Adversarial unit, integration, and negative-path tests |
-| **`team-qa`** | `read_file`, `run_command` | No (Strict) | Test runner execution, regression verification, visual QA |
+| **`team-planner`** | `invoke_subagent`, `send_message`, `manage_subagents`, `read_file`, `run_command`, `manage_task`, `search_web`, `run_workflow`, `schedule`, `ask_question`, `update_steps`, `update_focus` | No | Task decomposition, specialist dispatch, live step tracking, visual scrutiny |
+| **`team-coder`** | `read_file`, `edit_file`, `write_file`, `run_command`, `manage_task`, `search_web`, `update_focus` | Yes | Production software engineering & API development |
+| **`team-modeler`** | `read_file`, `edit_file`, `write_file`, `run_command`, `manage_task`, `search_web`, `update_focus` | Yes | 3D modeling, topology, UVs, rigging, and DCC scripts |
+| **`team-auditor`** | `read_file`, `run_command`, `update_focus` | No (Strict) | Adversarial whole-file static & security audit |
+| **`team-test`** | `read_file`, `edit_file`, `write_file`, `run_command`, `update_focus` | Tests Only | Adversarial unit, integration, and negative-path tests |
+| **`team-qa`** | `read_file`, `run_command`, `manage_task`, `update_focus` | No (Strict) | Test runner execution, regression verification, visual QA |

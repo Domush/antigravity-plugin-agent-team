@@ -22,6 +22,8 @@ The **Autonomous Agent Team** plugin provides a disciplined, 6-role agent archit
 
 ## The 5-Stage Delivery Pipeline
 
+For multi-step or multi-stage workflows (3+ steps/stages), `@team-planner` initializes a live step checklist via `update_steps` (and phase summaries via `update_focus`) alongside its first dispatch, updates step states at each stage transition, and marks all steps `done` before the final response.
+
 ### Stage 1: Implementation
 - `@team-planner` spawns a **fresh** authoring specialist (`@team-coder` for software or `@team-modeler` for 3D assets) via `invoke_subagent` for each distinct task or decoupled work stream—never stacking separate tasks onto an existing subagent conversation.
 - `@team-planner` assigns clear contract specifications and constraints; the authoring specialist implements the complete contract, validates syntax/linting locally, and runs `node scripts/audit-gate.js -f "<files>"`.

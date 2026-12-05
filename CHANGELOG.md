@@ -2,6 +2,12 @@
 
 All notable changes to `antigravity-plugin-agent-team` will be documented in this file.
 
+## [1.0.6] - 2026-12-05
+
+### Improvements
+- **Live Pipeline Progress Checklists:** Enabled live step-list and phase-focus tracking for `@team-planner` across multi-step and multi-stage workflows so progress stays visible from initial dispatch through final acceptance.
+- **Expanded Built-In Team Capabilities:** Equipped team personas with background task management, web documentation lookup, parallel workflow orchestration, non-blocking timers, and live phase focus updates while preserving strict read/write role boundaries.
+
 ## [1.0.5] - 2026-12-05
 
 ### Improvements
