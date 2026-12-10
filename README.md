@@ -13,6 +13,12 @@ A project-agnostic, multi-disciplinary agent team plugin for Antigravity. It coo
 | **`@team-test`** | Test Engineer | Tests Only | `testing-standards.md` | Unit, integration, boundary, and negative-path test authoring |
 | **`@team-qa`** | QA Runner | No (Strict) | `testing-standards.md` | Test suite execution, zero-warning gate, visual artifact QA |
 
+### Screenshot of Token Tracker plugin showing the Agent Team in action
+
+<img width="899" height="838" alt="image_bf7452d2c0437c91" src="https://github.com/user-attachments/assets/713238c4-5d39-402f-afce-d5fcf284efb0" />
+
+Token Tracker plugin: https://github.com/Domush/antigravity-plugin-token-tracker
+
 ## Key Architectural Principles
 
 1. **Strict Separation of Concerns:** The planner plans and inspects without modifying code. The auditor reviews without write access. Specialists implement without self-review. The test author writes tests without running them. The QA runner executes without editing tests.
