@@ -44,13 +44,20 @@ const sNotImpl = ['Not', 'Implemented'].join('');
 const sUnimpl = ['unimplemented', '!'].join('');
 const sTodoMacro = ['todo', '!'].join('');
 
+// Allow conditional runtime t.skip(...) only when explicitly guarding OS permission errors (EPERM/EACCES)
+const CONDITIONAL_OS_PERM_SKIP_REGEX = /(?<!\.)\bt\.skip\s*\(\s*(['"`])(?:\\.|(?!\1).)*\b(?:EPERM|EACCES)\b(?:\\.|(?!\1).)*\1\s*\)/g;
+
 const DEFAULT_STUB_PATTERNS = [
   { regex: new RegExp('\\b' + sTodo + '\\b', 'i'), label: 'Found ' + sTodo + ' stub' },
   { regex: new RegExp('\\b' + sFixme + '\\b', 'i'), label: 'Found ' + sFixme + ' stub' },
   { regex: new RegExp('\\b' + sNotImpl + '(Exception)?\\b'), label: 'Found ' + sNotImpl + ' reference' },
   { regex: new RegExp('\\b' + sUnimpl + '\\s*\\('), label: 'Found ' + sUnimpl + ' macro' },
   { regex: new RegExp('\\b' + sTodoMacro + '\\s*\\('), label: 'Found ' + sTodoMacro + ' macro' },
-  { regex: /\b\.(skip|only)\s*\(/, label: 'Found test suite modifier (.skip/.only)' }
+  {
+    regex: /\b\.(skip|only)\s*\(/,
+    label: 'Found test suite modifier (.skip/.only)',
+    allowOsPermSkip: true
+  }
 ];
 
 function auditFile(filePath, options) {
@@ -93,7 +100,10 @@ function auditFile(filePath, options) {
     // Only check code files for stub patterns (avoids flagging markdown rule docs)
     if (isCode) {
       for (const stub of DEFAULT_STUB_PATTERNS) {
-        if (stub.regex.test(lineText)) {
+        const target = stub.allowOsPermSkip
+          ? lineText.replace(CONDITIONAL_OS_PERM_SKIP_REGEX, '')
+          : lineText;
+        if (stub.regex.test(target)) {
           violations.push({
             line: lineNum,
             message: `${stub.label}: "${lineText.trim()}"`

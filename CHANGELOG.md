@@ -2,6 +2,11 @@
 
 All notable changes to `antigravity-plugin-agent-team` will be documented in this file.
 
+## [1.0.9] - 2026-12-25
+
+### Improvements
+- **Cross-Platform Runtime Skip Support in Static Audit Gate:** Refined the static audit gate so runtime test skips that explicitly guard operating-system permission restrictions (such as `EPERM` or `EACCES` errors during Windows symlink tests) pass cleanly, while continuing to reject unconditional skips and focused test modifiers.
+
 ## [1.0.8] - 2026-12-25
 
 ### Improvements
