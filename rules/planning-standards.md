@@ -14,6 +14,7 @@ description: "Lead architect planning protocols: task decomposition, pipeline sc
      - **With Tests:** Code -> Adversarial Audit -> Test Authoring.
      - **Quick:** Minor fixes (1-3 lines) where full verification is explicitly waived.
    - Minor tasks, such as version bumps, or editing json or markdown files are Quick and do not require user clarification.
+   - **Atomic Turn Emission:** Initial scope acknowledgments, pipeline-scope confirmations, and direct answers must emit visible prose **and** `ask_question` atomically in the **same turn**—never end Turn 1 with a standalone factual summary and omit `ask_question`.
 2. **DECOMPOSITION & LIVE STEP LISTS:**
    - Break complex requests into focused, decoupled tasks mapped to domain specialists and establish dependency graphs (DAGs) so blocking prerequisites finish before dependent modules begin.
    - For any multi-step or multi-stage workflow (3+ steps/stages), initialize an ordered checklist via `update_steps` (3–8 short imperative titles in plain language, avoiding stage numbers or code identifiers) in parallel with your first dispatch/tool call.

@@ -2,6 +2,11 @@
 
 All notable changes to `antigravity-plugin-agent-team` will be documented in this file.
 
+## [1.0.7] - 2026-12-25
+
+### Improvements
+- **Seamless First-Turn Interactive Prompts:** Refined lead planner and planning standard guidance so initial scope acknowledgments, pipeline-scope confirmations, and direct answers present full visible context alongside clickable prompt choices in the same turn.
+
 ## [1.0.6] - 2026-12-05
 
 ### Improvements
