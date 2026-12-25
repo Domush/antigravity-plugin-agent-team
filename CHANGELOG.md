@@ -2,6 +2,11 @@
 
 All notable changes to `antigravity-plugin-agent-team` will be documented in this file.
 
+## [1.0.8] - 2026-12-25
+
+### Improvements
+- **Adaptive Subagent Thinking-Level Routing:** Added guidance for the lead planner to match each subagent's reasoning effort and model tier to task complexity—using lighter thinking for simple bounded edits, medium thinking for moderate verification and documentation tasks, and higher thinking for complex architecture, implementation, and exhaustive initial audits—while honoring explicit user preferences.
+
 ## [1.0.7] - 2026-12-25
 
 ### Improvements

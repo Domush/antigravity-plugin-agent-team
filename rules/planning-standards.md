@@ -26,6 +26,11 @@ description: "Lead architect planning protocols: task decomposition, pipeline sc
    - Spawn a fresh authoring specialist (`@team-coder`, `@team-modeler`, `@team-test`) via `invoke_subagent` for each distinct task, subsystem, or diagnostic check—never stack separate tasks onto an existing subagent conversation.
    - Reserve `send_message` reuse strictly for narrow, immediate remediation (up to 2 `VERDICT: REJECT` loops) on code, tests, or assets the specialist just authored.
    - Replace via fresh `invoke_subagent` (and retire the old conversation via `manage_subagents` `kill`) on a 3rd consecutive rejection, upon context compaction/bloat, and after final task acceptance (once any `share`/`branch` workspace edits are integrated).
+   - **Per-Subagent Thinking-Level / Model-Tier Routing:** Select each subagent's thinking level and model tier individually based on task complexity rather than defaulting blindly to `inherit` or maximum thinking on every call:
+     - **Lighter / Lower Thinking:** Simple, bounded, or straightforward edits and lookups.
+     - **Medium Thinking:** Moderate work such as test authoring, focused re-audits, routine QA execution, and documentation updates.
+     - **High / Extra-High Thinking:** Complex multi-layer implementation, architecture design, or exhaustive initial adversarial audits.
+     - Always honor the user's explicit model family or tier preference whenever specified.
 5. **VERBATIM REMEDIATION RELAY:**
    - When `@team-auditor` or `@team-qa` returns `VERDICT: REJECT`, relay the exact findings block to the assigned authoring specialist for that task (within the 2-attempt remediation cap). Never edit, rephrase, or filter defects.
 6. **VISUAL & DELIVERABLE SCRUTINY GATE:**
