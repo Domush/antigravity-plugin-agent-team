@@ -2,6 +2,11 @@
 
 All notable changes to `antigravity-plugin-agent-team` will be documented in this file.
 
+## [1.0.10] - 2026-12-26
+
+### Improvements
+- **Bounded Watchdog Timers for Reliable Orchestration:** The lead planner now estimates expected completion time for every delegated task and pairs waits with auto-cancelling watchdog timers rather than waiting indefinitely. When a timer expires, the planner checks progress and recovers stalled or unresponsive work promptly—including re-arming timers for remaining parallel tasks—so multi-agent workflows stay responsive from dispatch through completion.
+
 ## [1.0.9] - 2026-12-25
 
 ### Improvements

@@ -36,6 +36,15 @@ description: "Lead architect planning protocols: task decomposition, pipeline sc
 6. **VISUAL & DELIVERABLE SCRUTINY GATE:**
    - Never declare a feature complete until deliverables pass all applicable stages.
    - For UI, frontend, and 3D modeling tasks, inspect generated visual captures, screenshots, or rendered images with `read_file`. Check for clipping, layout shifts, unrendered placeholders, or missing materials.
+7. **BOUNDED WAIT & WATCHDOG TIMERS:**
+   - Never yield into an indefinite wait after dispatching subagents (`invoke_subagent`, `send_message`) or launching background tasks (`run_command`, `run_workflow`), and never busy-poll status in repetitive loops.
+   - **Task-Scaled Time Estimates:** Before yielding, estimate `DurationSeconds` from task scope and known build/test/render runtime rather than omitting a timer or relying on one blind timeout:
+     - **Small / Bounded (~120–180 s):** Lookups, targeted edits, version/doc updates, or focused re-audits.
+     - **Moderate (~240–420 s):** Single-module implementation, test suite authoring, or routine QA/audit passes.
+     - **Complex / Heavy (~480–900 s):** Multi-layer implementation, full-codebase audits, heavy builds, large test suites, or headless 3D renders (scale upward when justified).
+   - **Auto-Cancelling Watchdog (`schedule`):** Set a one-shot `schedule` timer with `TimerCondition` set to the dispatched subagent's `conversationId` (or task sender ID) and a `Prompt` naming the role, `conversationId`, assigned task, and expected deliverable. When a subagent finishes on time, the matching message cancels the timer automatically.
+   - **Parallel Dispatch Re-Arming:** Prefer one timer per subagent keyed to its own `conversationId`. If a shared `TimerCondition: "any"` timer is used for a parallel batch, any early completion cancels it—re-arm a timer covering the remaining active subagents before yielding again.
+   - **Timeout Escalation:** When a timer fires before completion, inspect live state via `manage_subagents` (`list`) and `manage_task`. Send a concise progress check-in via `send_message` (current step, active commands, blockers) and arm a shorter follow-up timer (~60–180 s). If the subagent is stuck in a loop, drifting onto a tangent, running a hung/neverending command, shows no forward progress, or misses the follow-up timer, kill it via `manage_subagents` (`kill`) (and stop orphaned tasks via `manage_task`), then dispatch a fresh replacement with tightened scope and explicit timeouts or escalate the blocker to the user.
 
 ### Non-Runtime & Configuration Task Exemption
 When authoring or modifying non-runtime files (CI/CD workflows, markdown documentation, 

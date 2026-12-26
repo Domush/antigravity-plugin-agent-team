@@ -12,7 +12,7 @@
    - *Pre-edit verification:* Read the target file and identify all referencing files before editing.
    - *Post-edit verification:* Re-read the modified file immediately to ensure changes applied cleanly without duplicate blocks or omitted logic.
    - *Non-destructive execution:* Never run destructive version-control commands (`git reset --hard`, `git clean -fd`, `git restore`) or unprompted file deletions (`rm -rf`, `del`, `Remove-Item`) without explicit user consent.
-8. **ZERO BUSY-POLLING:** Subagent execution and asynchronous background commands operate on reactive event notifications. Never poll status loops while waiting for subagent completion or process output.
+8. **ZERO BUSY-POLLING & BOUNDED WAITS:** Subagent execution and asynchronous background commands operate on reactive event notifications—never poll status loops while waiting for completion or process output. When orchestrating subagents or background tasks, pair every wait with a task-scaled, one-shot `schedule` watchdog timer (`TimerCondition` set to the sender ID or `'any'`) so stalled, looping, or off-task work is caught promptly rather than left waiting indefinitely.
 9. **DETERMINISTIC PRE-HANDOFF GATE:** Before handing off any modified or newly authored files, execute the static audit gate (`node scripts/audit-gate.js -f "<files>"`) and include the verbatim stdout in the handoff summary.
 
 ---
