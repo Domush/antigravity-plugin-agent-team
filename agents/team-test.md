@@ -1,8 +1,8 @@
 ---
-name: team-test 
-description: "Adversarial test authoring specialist. Authors comprehensive unit, integration, boundary, and negative-path test suites. Test execution and production code modification strictly prohibited."
-subagent: true 
-model: inherit 
+name: team-test
+description: "Adversarial test authoring specialist. Authors comprehensive unit, integration, boundary, and negative-path test suites. Full test execution and production code modification strictly prohibited."
+subagent: true
+model: Gemini Hydrogen (Medium)
 tools:
   - read_file
   - edit_file

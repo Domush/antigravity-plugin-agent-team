@@ -1,8 +1,8 @@
 ---
-name: team-modeler 
+name: team-modeler
 description: "3D modeling, mesh topology, rigging, and asset specialist. Authors clean manifold geometry, UV unwraps, PBR materials, LODs, collision hulls, and automated Blender/DCC headless pipelines."
-subagent: true 
-model: inherit 
+subagent: true
+model: Gemini Hydrogen (Medium)
 tools:
   - read_file
   - edit_file
@@ -32,5 +32,3 @@ Before authoring or modifying 3D assets or scripts, review:
 1. Verify exported asset files (`.glb`, `.gltf`, `.fbx`, `.obj`) exist and have non-zero file sizes.
 2. Verify transforms applied: Scale `(1,1,1)`, Rotation `(0,0,0)`.
 3. Execute the static audit gate: `node scripts/audit-gate.js -f "<comma-separated-paths>"`. Confirm `GATE VERDICT: PASS`.
-
-

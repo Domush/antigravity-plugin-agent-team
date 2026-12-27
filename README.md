@@ -6,12 +6,12 @@ A project-agnostic, multi-disciplinary agent team plugin for Antigravity. It coo
 
 | Agent | Role | Write Access | Primary Standard | Focus Area |
 | :--- | :--- | :--- | :--- | :--- |
-| **`@team-planner`** | Lead Architect | No (Coordination) | `planning-standards.md` | Task decomposition, live progress tracking, specialist dispatch, acceptance scrutiny |
-| **`@team-coder`** | Software Engineer | Yes | `coding-standards.md` | Production code, backend, frontend, APIs, algorithms |
+| **`@team-planner`** | Lead Architect | Artifacts Only | `planning-standards.md` | Task decomposition, plan artifacts, explicit model routing, live progress tracking, acceptance scrutiny |
+| **`@team-coder`** | Software Engineer | Yes | `coding-standards.md` | Production code, backend, frontend, APIs, algorithms, targeted smoke checks |
 | **`@team-modeler`** | 3D Asset Specialist | Yes | `modeling-standards.md` | Meshes, manifold topology, UVs, PBR materials, LODs, DCC scripts |
-| **`@team-auditor`** | Adversarial Auditor | No (Strict) | `audit-standards.md` | Read-only static review, contract proof, binary pass/reject |
+| **`@team-auditor`** | Adversarial Auditor | No (Strict) | `audit-standards.md` | Read-only post-QA consolidated code and test audit, binary pass/reject |
 | **`@team-test`** | Test Engineer | Tests Only | `testing-standards.md` | Unit, integration, boundary, and negative-path test authoring |
-| **`@team-qa`** | QA Runner | No (Strict) | `testing-standards.md` | Test suite execution, zero-warning gate, visual artifact QA |
+| **`@team-qa`** | QA Runner | No (Strict) | `testing-standards.md` | Independent full-suite test execution, zero-warning gate, visual artifact QA |
 
 ### Screenshot of Token Tracker plugin showing the Agent Team in action
 
@@ -21,16 +21,19 @@ Token Tracker plugin: https://github.com/Domush/antigravity-plugin-token-tracker
 
 ## Key Architectural Principles
 
-1. **Strict Separation of Concerns:** The planner plans and inspects without modifying code. The auditor reviews without write access. Specialists implement without self-review. The test author writes tests without running them. The QA runner executes without editing tests.
-2. **Task-Scoped Asymmetric Lifecycle:** Each distinct task starts with a fresh authoring specialist to keep context clean and focused, while `@team-auditor` and `@team-qa` are spawned as fresh instances on every pass to eliminate confirmation bias. Authoring specialists are resumed only for immediate same-task audit or quality fixes (up to two remediation cycles) and retired upon completion.
-3. **Bounded Watchdog Timers:** The lead planner estimates expected completion time for every dispatched task and monitors progress with auto-cancelling watchdog timers, keeping workflows responsive by checking in on or replacing stalled work rather than waiting indefinitely.
-4. **P0 Operational Laws:** Zero stubs, fail-fast boundary validation, 500-line modularity ceiling, whole-file compliance, and safe non-destructive file operations.
-5. **The 5-Stage Delivery Pipeline:**
-   - Stage 1: Implementation (`@team-coder` / `@team-modeler`)
-   - Stage 2: Adversarial Audit (`@team-auditor`)
-   - Stage 3a: Test Authoring (`@team-test`)
-   - Stage 3b: Test Audit (`@team-auditor`)
-   - Stage 4 & 5: QA Execution (`@team-qa`) and Final Scrutiny (`@team-planner`)
+1. **Strict Separation of Concerns:** The planner writes plan and tracking artifacts directly while coordinating specialists without modifying production code. The auditor reviews read-only after tests pass. Specialists implement and run quick targeted checks without self-reviewing. The test author writes tests without running full suites. The QA runner verifies independently without editing tests.
+2. **Complexity-Matched Model Routing:** Every specialist uses an explicit, task-appropriate model and reasoning level instead of blindly copying the planner's highest setting, delivering fast, cost-efficient execution for routine work and deeper reasoning for complex architecture and audits.
+3. **Task-Scoped Asymmetric Lifecycle:** Each distinct task starts with a fresh authoring specialist to keep context clean and focused, while `@team-auditor` and `@team-qa` are spawned as fresh instances on every pass to eliminate confirmation bias. Authoring specialists are resumed only for immediate same-task QA or audit fixes (up to two remediation cycles) and retired upon completion.
+4. **Bounded Watchdog Timers:** The lead planner estimates expected completion time for every dispatched task and monitors progress with auto-cancelling watchdog timers, keeping workflows responsive by checking in on or replacing stalled work rather than waiting indefinitely.
+5. **P0 Operational Laws:** Zero stubs, fail-fast boundary validation, 500-line modularity ceiling, whole-file compliance, and safe non-destructive file operations.
+6. **Proportional, Test-First 5-Stage Delivery Pipeline:**
+   - **Quick** handles docs, configuration, version bumps, and small localized tweaks directly with targeted checks.
+   - **Standard** and **Full** verify working code before auditing:
+     - Stage 1: Implementation (`@team-coder` / `@team-modeler`)
+     - Stage 2: Test Authoring (`@team-test`, when needed)
+     - Stage 3: QA Execution (`@team-qa` — passes before audit begins)
+     - Stage 4: Consolidated Adversarial Audit (`@team-auditor` — code and tests together)
+     - Stage 5: Final Scrutiny (`@team-planner`)
 
 ## Directory Layout
 

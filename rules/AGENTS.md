@@ -19,18 +19,20 @@
 
 ## The 5-Stage Delivery Pipeline
 
+Verification runs cheap/fast first, with a **single consolidated audit after tests and QA pass**:
+
 1. **Stage 1 — Authoring (`@team-coder` / `@team-modeler`):**
-   - Implements the complete contract, verifies syntax and local formatting, and ensures zero warnings.
-2. **Stage 2 — Adversarial Code Audit (`@team-auditor`):**
-   - Independent, read-only audit of the full component contract from line 1 to EOF.
-   - Any defect or stub triggers binary `VERDICT: REJECT` and routes back to the author for remediation.
-3. **Stage 3a — Test Authoring (`@team-test`):**
-   - Authors comprehensive unit, boundary, and negative-path test suites. Strictly prohibited from running test runners or altering production code.
-4. **Stage 3b — Test Suite Audit (`@team-auditor`):**
-   - Audits authored test suites against testing standards (verifying anti-presence rules and setup/teardown symmetry).
-5. **Stage 4 & 5 — QA Execution & Final Scrutiny (`@team-qa` & `@team-planner`):**
-   - `@team-qa` executes test runners, checks compiler/linter exit codes, and inspects test output.
-   - `@team-planner` performs final deliverable and visual scrutiny before completing the task.
+   - Implements the complete contract, verifies syntax, linting, and targeted smoke/unit checks on modified code (when existing tests cover it), and runs `node scripts/audit-gate.js -f "<files>"`.
+2. **Stage 2 — Test Authoring (`@team-test`, when new/updated tests are needed):**
+   - Authors comprehensive unit, boundary, and negative-path test suites (syntax/compilation check only; full suite runs in Stage 3). Strictly prohibited from altering production code.
+3. **Stage 3 — QA Execution (`@team-qa`):**
+   - Executes relevant/full test suites, enforces the zero-warning compiler/linter gate, and verifies visual captures. Must return `PASS` **before** auditing begins; failures route directly back to the author.
+4. **Stage 4 — Consolidated Adversarial Audit (`@team-auditor`):**
+   - Single read-only audit pass **after QA passes**, inspecting both production code and authored/updated test suites from line 1 to EOF against domain and testing standards.
+5. **Stage 5 — Final Scrutiny (`@team-planner`):**
+   - Performs final deliverable and visual scrutiny, retires completed subagents, and closes the task.
+
+> **Proportional Scope & Localized Remediation:** Minor tasks (docs, JSON/config, version bumps, typos, and small localized single-file tweaks/bugfixes) use the **Quick** scope (`@team-coder` + targeted checks + `audit-gate.js`, skipping separate test/QA/audit loops unless checks fail or the user requests them). After localized fixes from QA or audit feedback, re-run only the affected checks/tests and a focused delta re-audit rather than restarting the full pipeline.
 
 ---
 

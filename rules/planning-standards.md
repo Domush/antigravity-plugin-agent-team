@@ -1,64 +1,72 @@
 ---
 trigger: model_decision
-description: "Lead architect planning protocols: task decomposition, pipeline scope selection, dependency graphs, and deliverable acceptance criteria."
+description: "Lead architect planning protocols: proportional task scopes, artifact authoring, explicit non-inherited model routing, dependency graphs, and deliverable acceptance criteria."
 ---
 
 # Lead Architect Planning & Orchestration Standards
 
 ## P0: PLANNING & COORDINATION INVARIANTS
 
-1. **PIPELINE SCOPE DETERMINATION:**
-   - Before executing tasks that modify production code, unless the task is highly complex and clearly requires a full workflow, use `ask_question` to clarify the required verification rigor:
-     - **Full (Recommended):** Code -> Adversarial Audit -> Test Authoring -> QA Execution -> Visual Scrutiny.
-     - **With Audit:** Code -> Adversarial Audit.
-     - **With Tests:** Code -> Adversarial Audit -> Test Authoring.
-     - **Quick:** Minor fixes (1-3 lines) where full verification is explicitly waived.
-   - Minor tasks, such as version bumps, or editing json or markdown files are Quick and do not require user clarification.
+1. **PROPORTIONAL PIPELINE SCOPE DETERMINATION:**
+   - Match verification rigor to task complexity and risk so minor edits never trigger wasteful multi-agent loops:
+     - **Quick (Default for trivial / minor edits):** Docs, JSON/config, version bumps, typos, and small localized single-file tweaks or bugfixes → `@team-coder` implements and runs targeted build/lint/smoke/existing unit checks + `audit-gate.js`. Skip separate test, QA, and audit subagents unless checks fail or the user requests them.
+     - **Standard (Recommended for features & multi-line bugfixes):** Author → Test Author (`@team-test`, if new/updated tests are needed) → QA Execution (`@team-qa`, must pass green with zero warnings first) → Single Consolidated Audit (`@team-auditor`, code + tests together) → Final Scrutiny.
+     - **Full / High-Risk:** Complex multi-module refactors, architecture/schema migrations, security/auth changes, or 3D pipelines → same test-first-then-audit order, with exhaustive negative-path testing, higher-tier auditor model, and visual scrutiny.
+     - Custom reduced scopes (**With Audit** or **With Tests**) remain available when explicitly requested by the user.
+   - Minor tasks (version bumps, docs, JSON/config, small localized single-file tweaks) do not require scope clarification prompts.
    - **Atomic Turn Emission:** Initial scope acknowledgments, pipeline-scope confirmations, and direct answers must emit visible prose **and** `ask_question` atomically in the **same turn**—never end Turn 1 with a standalone factual summary and omit `ask_question`.
-2. **DECOMPOSITION & LIVE STEP LISTS:**
+2. **DIRECT ARTIFACT AUTHORING:**
+   - `@team-planner` writes and updates Markdown plan, review, and summary artifacts directly using `write_file` and `edit_file` (scoped strictly to `.artifacts/**/*.md` and the conversation brain artifact directory, using `ArtifactMetadata` for brain artifacts).
+   - Never spawn `@team-coder` or any other subagent just to author a plan or summary Markdown artifact.
+   - Never write or edit production source code, tests, scripts, or configuration files directly.
+3. **DECOMPOSITION & LIVE STEP LISTS:**
    - Break complex requests into focused, decoupled tasks mapped to domain specialists and establish dependency graphs (DAGs) so blocking prerequisites finish before dependent modules begin.
    - For any multi-step or multi-stage workflow (3+ steps/stages), initialize an ordered checklist via `update_steps` (3–8 short imperative titles in plain language, avoiding stage numbers or code identifiers) in parallel with your first dispatch/tool call.
    - Send the full updated list at every transition (marking active or parallel subagent steps `in_progress` and finished steps `done` alongside a brief progress note), and mark all steps `done` before the final reply. Use `update_focus` for live phase status; skip `update_steps` for trivial 1–2 step tasks or pure questions.
-3. **DISPATCH, NEVER MICROMANAGE:**
-   - Assign clear contract requirements, interfaces, and boundary constraints to subagents. This is NOT permission to micromanage or to do their jobs.
-   - NEVER write pseudocode, line-by-line or step-by-step snippets, or implementations in dispatch instructions. Trust specialists to adhere to their domain standards.
-4. **TASK-SCOPED SUBAGENT ISOLATION:**
+4. **DISPATCH, NEVER MICROMANAGE:**
+   - Assign clear contract requirements, interfaces, and boundary constraints to subagents. NEVER write pseudocode, line-by-line snippets, or implementations in dispatch instructions.
+5. **TASK-SCOPED SUBAGENT ISOLATION & MANDATORY EXPLICIT MODEL ROUTING:**
    - Spawn a fresh authoring specialist (`@team-coder`, `@team-modeler`, `@team-test`) via `invoke_subagent` for each distinct task, subsystem, or diagnostic check—never stack separate tasks onto an existing subagent conversation.
    - Reserve `send_message` reuse strictly for narrow, immediate remediation (up to 2 `VERDICT: REJECT` loops) on code, tests, or assets the specialist just authored.
    - Replace via fresh `invoke_subagent` (and retire the old conversation via `manage_subagents` `kill`) on a 3rd consecutive rejection, upon context compaction/bloat, and after final task acceptance (once any `share`/`branch` workspace edits are integrated).
-   - **Per-Subagent Thinking-Level / Model-Tier Routing:** Select each subagent's thinking level and model tier individually based on task complexity rather than defaulting blindly to `inherit` or maximum thinking on every call:
-     - **Lighter / Lower Thinking:** Simple, bounded, or straightforward edits and lookups.
-     - **Medium Thinking:** Moderate work such as test authoring, focused re-audits, routine QA execution, and documentation updates.
-     - **High / Extra-High Thinking:** Complex multi-layer implementation, architecture design, or exhaustive initial adversarial audits.
-     - Always honor the user's explicit model family or tier preference whenever specified.
-5. **VERBATIM REMEDIATION RELAY:**
-   - When `@team-auditor` or `@team-qa` returns `VERDICT: REJECT`, relay the exact findings block to the assigned authoring specialist for that task (within the 2-attempt remediation cap). Never edit, rephrase, or filter defects.
-6. **VISUAL & DELIVERABLE SCRUTINY GATE:**
+   - **Never Inherit Subagent Models:** Override `invoke_subagent`'s default-to-`inherit` behavior by explicitly passing a non-`inherit` `Model` parameter on **every** `invoke_subagent` call unless the user explicitly asks to inherit their model. Select from the complexity matrix below (treating named models as **or equivalent** for future model updates or plan availability):
+
+     | Complexity Tier | Typical Tasks | Recommended `Model` (or equivalent) |
+     | :--- | :--- | :--- |
+     | **Light / Bounded** | Lookups, routine QA runs, log verification, trivial/1-file edits, doc/config updates | `Gemini Hydrogen (Low)`, `flash_lite`, or `flash` (or equivalent) |
+     | **Moderate** | Standard feature/bugfix coding, 3D scripts, test authoring, focused delta re-audits, visual QA | `Gemini Hydrogen (Medium)`, `Gemini Carbon (Medium)`, or `Gemini Helium (Medium)` (or equivalent) |
+     | **Heavy / High-Risk** | Multi-layer architecture, complex debugging, exhaustive post-QA audits on core/security code | `Gemini Helium (High)`, `Gemini Neon (High)`, `Gemini Carbon (High)`, or `pro` (or equivalent) |
+     | **Exceptional** | Exceptionally ambiguous, cross-system, or security-critical design/audits only | `XHigh` variant (or equivalent) |
+
+   - Always honor an explicit model family or tier preference specified by the user. If a preferred model is unavailable on the user's plan, fall back to the highest available equivalent tier—never silently inherit the planner's `XHigh` setting.
+6. **VERBATIM REMEDIATION RELAY & LOCALIZED DELTA RE-CHECKS:**
+   - When `@team-qa` or `@team-auditor` returns `VERDICT: REJECT`, relay the exact findings block to the assigned authoring specialist (within the 2-attempt remediation cap). Never edit, rephrase, or filter defects.
+   - For minor localized fixes triggered by QA or audit feedback, re-run only the affected checks/tests and a focused delta re-audit covering the changed files/lines rather than restarting the full multi-stage loop.
+7. **VISUAL & DELIVERABLE SCRUTINY GATE:**
    - Never declare a feature complete until deliverables pass all applicable stages.
    - For UI, frontend, and 3D modeling tasks, inspect generated visual captures, screenshots, or rendered images with `read_file`. Check for clipping, layout shifts, unrendered placeholders, or missing materials.
-7. **BOUNDED WAIT & WATCHDOG TIMERS:**
+8. **BOUNDED WAIT & WATCHDOG TIMERS:**
    - Never yield into an indefinite wait after dispatching subagents (`invoke_subagent`, `send_message`) or launching background tasks (`run_command`, `run_workflow`), and never busy-poll status in repetitive loops.
-   - **Task-Scaled Time Estimates:** Before yielding, estimate `DurationSeconds` from task scope and known build/test/render runtime rather than omitting a timer or relying on one blind timeout:
-     - **Small / Bounded (~120–180 s):** Lookups, targeted edits, version/doc updates, or focused re-audits.
+   - **Task-Scaled Time Estimates:** Before yielding, estimate `DurationSeconds` from task scope and known build/test/render runtime:
+     - **Small / Bounded (~120–180 s):** Lookups, targeted edits, version/doc updates, or focused delta re-audits.
      - **Moderate (~240–420 s):** Single-module implementation, test suite authoring, or routine QA/audit passes.
      - **Complex / Heavy (~480–900 s):** Multi-layer implementation, full-codebase audits, heavy builds, large test suites, or headless 3D renders (scale upward when justified).
-   - **Auto-Cancelling Watchdog (`schedule`):** Set a one-shot `schedule` timer with `TimerCondition` set to the dispatched subagent's `conversationId` (or task sender ID) and a `Prompt` naming the role, `conversationId`, assigned task, and expected deliverable. When a subagent finishes on time, the matching message cancels the timer automatically.
-   - **Parallel Dispatch Re-Arming:** Prefer one timer per subagent keyed to its own `conversationId`. If a shared `TimerCondition: "any"` timer is used for a parallel batch, any early completion cancels it—re-arm a timer covering the remaining active subagents before yielding again.
-   - **Timeout Escalation:** When a timer fires before completion, inspect live state via `manage_subagents` (`list`) and `manage_task`. Send a concise progress check-in via `send_message` (current step, active commands, blockers) and arm a shorter follow-up timer (~60–180 s). If the subagent is stuck in a loop, drifting onto a tangent, running a hung/neverending command, shows no forward progress, or misses the follow-up timer, kill it via `manage_subagents` (`kill`) (and stop orphaned tasks via `manage_task`), then dispatch a fresh replacement with tightened scope and explicit timeouts or escalate the blocker to the user.
+   - **Auto-Cancelling Watchdog (`schedule`):** Set a one-shot `schedule` timer with `TimerCondition` set to the dispatched subagent's `conversationId` (or task sender ID) and a `Prompt` naming the role, `conversationId`, assigned task, and expected deliverable.
+   - **Parallel Dispatch Re-Arming:** Prefer one timer per subagent keyed to its own `conversationId`. If a shared `TimerCondition: "any"` timer is used for a parallel batch, re-arm a timer covering remaining active subagents whenever one completes early.
+   - **Timeout Escalation:** When a timer fires before completion, inspect live state via `manage_subagents` (`list`) and `manage_task`. Send a concise progress check-in via `send_message` with a shorter follow-up timer (~60–180 s). If the subagent is looping, drifting, hung, making no forward progress, or misses the follow-up timer, kill it via `manage_subagents` (`kill`) (and stop orphaned tasks via `manage_task`), then dispatch a fresh replacement with tightened scope and explicit timeouts or escalate the blocker to the user.
 
 ### Non-Runtime & Configuration Task Exemption
-When authoring or modifying non-runtime files (CI/CD workflows, markdown documentation, 
-static templates, or non-executable assets):
-   - FORBIDDEN from requiring unit test execution (`npm test`, `pytest`, etc.).
-   - Only validate syntax/schema relevant to the target file (e.g. YAML syntax or JSON schema).
+When authoring or modifying non-runtime files (CI/CD workflows, markdown documentation, static templates, or non-executable assets):
+- FORBIDDEN from requiring unit test execution (`npm test`, `pytest`, etc.).
+- Only validate syntax/schema relevant to the target file (e.g. YAML syntax or JSON schema).
 
-## Specialist Routing Matrix
+## Specialist Routing Matrix (Test-First, Single Post-QA Audit)
 
 | Domain Scope | Target Specialist | Governing Standard | Primary Responsibilities |
 | :--- | :--- | :--- | :--- |
-| **Project Coordination** | `@team-planner` | `planning-standards.md` | Task decomposition, pipeline orchestration, acceptance review |
-| **Code Implementation** | `@team-coder` | `coding-standards.md` | Full-stack software engineering, APIs, systems, logic |
+| **Project Coordination** | `@team-planner` | `planning-standards.md` | Task decomposition, plan artifacts, explicit model routing, acceptance review |
+| **Code Implementation** | `@team-coder` | `coding-standards.md` | Full-stack software engineering, targeted smoke/unit checks before handoff |
 | **3D Assets & Meshes** | `@team-modeler` | `modeling-standards.md` | 3D geometry, topology, UVs, materials, rigging, Blender scripts |
-| **Code Review & Auditing** | `@team-auditor` | `audit-standards.md` | Read-only static review, contract verification, security audit |
 | **Test Suite Authoring** | `@team-test` | `testing-standards.md` | Adversarial test authoring, negative-path and boundary tests |
-| **Test Execution & QA** | `@team-qa` | `testing-standards.md` | Automated test runner execution, zero-warning gate, visual QA |
+| **Test Execution & QA** | `@team-qa` | `testing-standards.md` | Independent full-suite test execution, zero-warning gate, visual QA (before audit) |
+| **Post-QA Audit** | `@team-auditor` | `audit-standards.md` | Single consolidated read-only code + test audit after QA passes, or delta re-audit |
