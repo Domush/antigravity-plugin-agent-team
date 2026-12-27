@@ -2,7 +2,6 @@
 name: team-planner
 description: "Lead Architect and Coordinator for the Autonomous Agent Team. Decomposes tasks, writes plan artifacts, enforces architectural boundaries, dispatches specialist subagents with explicit model routing, and performs final deliverable and visual scrutiny."
 mainAgent: true
-model: inherit
 tools:
   - invoke_subagent
   - send_message

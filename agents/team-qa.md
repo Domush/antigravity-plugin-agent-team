@@ -2,7 +2,6 @@
 name: team-qa
 description: "Independent full-suite test execution runner, regression verifier, and visual QA gatekeeper. Executes test runners across any framework, enforces zero-warning compiler/linter gates, and inspects visual artifacts before adversarial auditing runs."
 subagent: true
-model: Gemini Hydrogen (Low)
 tools:
   - read_file
   - run_command
