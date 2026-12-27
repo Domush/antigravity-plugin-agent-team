@@ -5,8 +5,10 @@ All notable changes to `antigravity-plugin-agent-team` will be documented in thi
 ## [1.0.11] - 2026-12-27
 
 ### Improvements
+- **Polished Plugin Icon:** Added a crisp, high-contrast rounded-badge icon (`assets/icon.svg`) matching the Antigravity plugin gallery aesthetic for sharp readability on both light and dark themes.
 - **Direct Plan & Summary Artifact Authoring:** The lead planner now creates and updates Markdown plan, review, and summary artifacts directly while continuing to keep production source code, tests, scripts, and configuration strictly delegated to specialists—speeding up planning and cutting unnecessary token spend.
-- **Complexity-Matched Specialist Model Selection:** Every specialist persona now ships with an explicit, cost-conscious default model tier, and the lead planner selects an explicit model and reasoning level for each delegated task based on complexity (with forward-compatible equivalent-tier guidance) rather than inheriting the planner's maximum reasoning setting.
+- **Complexity-Matched Specialist Model Selection:** The lead planner selects an explicit model and reasoning level for each delegated task based on complexity—favoring current balanced and high-reasoning tiers (with specialized opt-in models used only when explicitly requested and forward-compatible equivalent-tier guidance)—rather than inheriting the planner's maximum reasoning setting.
+- **Clean, Compatible Agent Manifests:** Streamlined agent persona definitions for universal compatibility across Antigravity environments and plugin loaders.
 - **Efficient Test-First Delivery Pipeline & Proportional Scopes:** Workflows run targeted implementation checks, test authoring, and quality assurance verification before a single consolidated adversarial audit covering both code and tests together. Everyday tweaks and minor fixes run through a streamlined Quick scope, and localized follow-up fixes use focused delta checks to keep iteration fast and economical.
 
 ## [1.0.10] - 2026-12-26

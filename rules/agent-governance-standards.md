@@ -18,7 +18,7 @@ description: "Meta-governance taxonomy, subagent lifecycle management, permissio
    - **Fresh Specialist Per Distinct Task:** Always spawn a fresh authoring specialist (`@team-coder`, `@team-modeler`, `@team-test`) via `invoke_subagent` for each distinct task, feature, or diagnostic check. Never stack separate or unrelated tasks onto an existing subagent conversation.
    - **Narrow Remediation Reuse Only:** Resume an authoring specialist via `send_message` *only* for immediate QA/audit `VERDICT: REJECT` remediation on the exact deliverable it just produced, for up to 2 remediation cycles (preserving prompt-cache locality without re-reading unchanged files).
    - **Compaction & Retirement Guard:** On a 3rd consecutive failure, or if an authoring subagent triggers context compaction or accumulates heavy multi-turn noise, terminate it via `manage_subagents` (`kill`) and spawn a fresh replacement. Retire completed subagents via `manage_subagents` (`kill`) once their task is accepted (after integrating any isolated `share`/`branch` workspace edits).
-   - **Explicit Non-Inherited Subagent Models:** Specialist manifests define conservative non-`inherit` baseline defaults (`Gemini Hydrogen` tiers) so they never silently inherit an expensive planner model (e.g., `XHigh`). `@team-planner` MUST explicitly pass a non-`inherit` `Model` parameter on every `invoke_subagent` call based on task complexity (using listed models **or equivalent** for future updates/plan availability), unless the user explicitly asks to inherit their model.
+   - **Explicit Non-Inherited Subagent Models:** Agent manifests omit hardcoded frontmatter `model:` lines so they stay valid across model updates. `@team-planner` MUST explicitly pass a non-`inherit` `Model` parameter on every `invoke_subagent` call based on task complexity using **Helium, Neon, or the most recent equivalent models** (plus `flash_lite`/`flash`/`pro` tiers), unless the user explicitly asks to inherit their model. **Carbon, or a more recent equivalent**, should **ONLY** be used if explicitly allowed by the user.
 3. **VERBATIM FINDINGS RELAY:**
    - When `@team-qa` or `@team-auditor` returns `VERDICT: REJECT`, the planner relays the exact defect list to the authoring agent without rephrasing, diluting, or adding subjective summaries.
 4. **PROMPT CONCISENESS:**
@@ -26,11 +26,13 @@ description: "Meta-governance taxonomy, subagent lifecycle management, permissio
 
 ## Tool Permission & Default Model Matrix
 
-| Role | Default Frontmatter Model | Tools Declared | Write Access? | Primary Objective |
+| Role | Recommended Routing Model | Tools Declared | Write Access? | Primary Objective |
 | :--- | :--- | :--- | :--- | :--- |
-| **`team-planner`** | `inherit` (user-selected) | `invoke_subagent`, `send_message`, `manage_subagents`, `read_file`, `write_file`, `edit_file`, `run_command`, `manage_task`, `search_web`, `run_workflow`, `schedule`, `ask_question`, `update_steps`, `update_focus` | Artifacts Only (`.artifacts/**/*.md` & brain artifact dir) | Task decomposition, plan artifacts, explicit model routing, live step tracking, visual scrutiny |
-| **`team-coder`** | `Gemini Hydrogen (Medium)` | `read_file`, `edit_file`, `write_file`, `run_command`, `manage_task`, `search_web`, `update_focus` | Yes | Production software engineering & targeted smoke checks |
-| **`team-modeler`** | `Gemini Hydrogen (Medium)` | `read_file`, `edit_file`, `write_file`, `run_command`, `manage_task`, `search_web`, `update_focus` | Yes | 3D modeling, topology, UVs, rigging, and DCC scripts |
-| **`team-auditor`** | `Gemini Hydrogen (High)` | `read_file`, `run_command`, `update_focus` | No (Strict) | Post-QA consolidated whole-file static, test & security audit |
-| **`team-test`** | `Gemini Hydrogen (Medium)` | `read_file`, `edit_file`, `write_file`, `run_command`, `update_focus` | Tests Only | Adversarial unit, integration, and negative-path tests |
-| **`team-qa`** | `Gemini Hydrogen (Low)` | `read_file`, `run_command`, `manage_task`, `update_focus` | No (Strict) | Independent full-suite test execution, zero-warning gate, visual QA |
+| **`team-planner`** | User-selected (no frontmatter `model:`) | `invoke_subagent`, `send_message`, `manage_subagents`, `read_file`, `write_file`, `edit_file`, `run_command`, `manage_task`, `search_web`, `run_workflow`, `schedule`, `ask_question`, `update_steps`, `update_focus` | Artifacts Only (`.artifacts/**/*.md` & brain artifact dir) | Task decomposition, plan artifacts, explicit model routing, live step tracking, visual scrutiny |
+| **`team-coder`** | `Gemini Helium (Medium)` / `Gemini Neon (Medium)` (or most recent equivalent) | `read_file`, `edit_file`, `write_file`, `run_command`, `manage_task`, `search_web`, `update_focus` | Yes | Production software engineering & targeted smoke checks |
+| **`team-modeler`** | `Gemini Helium (Medium)` / `Gemini Neon (Medium)` (or most recent equivalent) | `read_file`, `edit_file`, `write_file`, `run_command`, `manage_task`, `search_web`, `update_focus` | Yes | 3D modeling, topology, UVs, rigging, and DCC scripts |
+| **`team-auditor`** | `Gemini Helium (High)` / `Gemini Neon (High)` (or most recent equivalent) | `read_file`, `run_command`, `update_focus` | No (Strict) | Post-QA consolidated whole-file static, test & security audit |
+| **`team-test`** | `Gemini Helium (Medium)` / `Gemini Neon (Medium)` (or most recent equivalent) | `read_file`, `edit_file`, `write_file`, `run_command`, `update_focus` | Tests Only | Adversarial unit, integration, and negative-path tests |
+| **`team-qa`** | `Gemini Helium (Low)` / `Gemini Neon (Low)` (or most recent equivalent) | `read_file`, `run_command`, `manage_task`, `update_focus` | No (Strict) | Independent full-suite test execution, zero-warning gate, visual QA |
+
+> **Carbon Restriction:** `Carbon` (or a more recent equivalent) should **ONLY** be used if explicitly allowed by the user.

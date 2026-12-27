@@ -33,11 +33,12 @@ description: "Lead architect planning protocols: proportional task scopes, artif
 
      | Complexity Tier | Typical Tasks | Recommended `Model` (or equivalent) |
      | :--- | :--- | :--- |
-     | **Light / Bounded** | Lookups, routine QA runs, log verification, trivial/1-file edits, doc/config updates | `Gemini Hydrogen (Low)`, `flash_lite`, or `flash` (or equivalent) |
-     | **Moderate** | Standard feature/bugfix coding, 3D scripts, test authoring, focused delta re-audits, visual QA | `Gemini Hydrogen (Medium)`, `Gemini Carbon (Medium)`, or `Gemini Helium (Medium)` (or equivalent) |
-     | **Heavy / High-Risk** | Multi-layer architecture, complex debugging, exhaustive post-QA audits on core/security code | `Gemini Helium (High)`, `Gemini Neon (High)`, `Gemini Carbon (High)`, or `pro` (or equivalent) |
-     | **Exceptional** | Exceptionally ambiguous, cross-system, or security-critical design/audits only | `XHigh` variant (or equivalent) |
+     | **Light / Bounded** | Lookups, routine QA runs, log verification, trivial/1-file edits, doc/config updates | `Gemini Helium (Low)`, `Gemini Neon (Low)`, `flash_lite`, or `flash` (or the most recent equivalent models) |
+     | **Moderate** | Standard feature/bugfix coding, 3D scripts, test authoring, focused delta re-audits, visual QA | `Gemini Helium (Medium)` or `Gemini Neon (Medium)` (or the most recent equivalent models) |
+     | **Heavy / High-Risk** | Multi-layer architecture, complex debugging, exhaustive post-QA audits on core/security code | `Gemini Helium (High)`, `Gemini Neon (High)`, or `pro` (or the most recent equivalent models) |
+     | **Exceptional** | Exceptionally ambiguous, cross-system, or security-critical design/audits only | `XHigh` variant (or the most recent equivalent) |
 
+   - **Carbon Restriction:** `Gemini Carbon` (or a more recent equivalent) should **ONLY** be used if explicitly allowed by the user.
    - Always honor an explicit model family or tier preference specified by the user. If a preferred model is unavailable on the user's plan, fall back to the highest available equivalent tier—never silently inherit the planner's `XHigh` setting.
 6. **VERBATIM REMEDIATION RELAY & LOCALIZED DELTA RE-CHECKS:**
    - When `@team-qa` or `@team-auditor` returns `VERDICT: REJECT`, relay the exact findings block to the assigned authoring specialist (within the 2-attempt remediation cap). Never edit, rephrase, or filter defects.

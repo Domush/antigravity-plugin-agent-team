@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="at-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D2FF" />
+      <stop offset="50%" stop-color="#7B2CBF" />
+      <stop offset="100%" stop-color="#F72585" />
+    </linearGradient>
+    <linearGradient id="at-hex" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D2FF" />
+      <stop offset="100%" stop-color="#7B2CBF" />
+    </linearGradient>
+    <linearGradient id="at-low" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F72585" />
+      <stop offset="100%" stop-color="#7B2CBF" />
+    </linearGradient>
+    <radialGradient id="at-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#00D2FF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#1e1e2e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded Badge Surface & Subtle Gradient Border -->
+  <rect width="128" height="128" rx="28" fill="#1e1e2e" />
+  <rect width="128" height="128" rx="28" fill="url(#at-glow)" />
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="none" stroke="url(#at-border)" stroke-width="3" stroke-opacity="0.55" />
+
+  <!-- Outer Hexagon Frame -->
+  <polygon points="64,22 100,43 100,85 64,106 28,85 28,43" fill="#141422" stroke="url(#at-hex)" stroke-width="3.5" stroke-linejoin="round" />
+
+  <!-- Perimeter Network Links -->
+  <line x1="64" y1="34" x2="38" y2="49" stroke="#4CC9F0" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+  <line x1="64" y1="34" x2="90" y2="49" stroke="#4CC9F0" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+  <line x1="38" y1="49" x2="38" y2="79" stroke="#7B2CBF" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+  <line x1="90" y1="49" x2="90" y2="79" stroke="#7B2CBF" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+  <line x1="38" y1="79" x2="64" y2="94" stroke="url(#at-low)" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+  <line x1="90" y1="79" x2="64" y2="94" stroke="url(#at-low)" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+
+  <!-- Radial Spokes to Central Planner Hub -->
+  <line x1="64" y1="34" x2="64" y2="64" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+  <line x1="38" y1="49" x2="64" y2="64" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+  <line x1="90" y1="49" x2="64" y2="64" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+  <line x1="38" y1="79" x2="64" y2="64" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+  <line x1="90" y1="79" x2="64" y2="64" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+  <line x1="64" y1="94" x2="64" y2="64" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+
+  <!-- Specialist Satellite Nodes -->
+  <circle cx="64" cy="34" r="6" fill="#00D2FF" />
+  <circle cx="38" cy="49" r="6" fill="#4CC9F0" />
+  <circle cx="90" cy="49" r="6" fill="#4CC9F0" />
+  <circle cx="38" cy="79" r="6" fill="#B5179E" />
+  <circle cx="90" cy="79" r="6" fill="#B5179E" />
+  <circle cx="64" cy="94" r="6" fill="#F72585" />
+
+  <!-- Central Hub (Lead Planner) -->
+  <circle cx="64" cy="64" r="10.5" fill="#FFFFFF" stroke="#00D2FF" stroke-width="3.5" />
+  <circle cx="64" cy="64" r="3.5" fill="#7B2CBF" />
+</svg>

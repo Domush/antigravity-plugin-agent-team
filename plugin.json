@@ -12,7 +12,7 @@
     "url": "https://github.com/Domush/antigravity-plugin-agent-team.git"
   },
   "homepage": "https://github.com/Domush/antigravity-plugin-agent-team#readme",
-  "logo": "assets/logo.svg",
+  "logo": "assets/icon.svg",
   "suggestedPrompts": [
     "Plan and implement a new feature using the agent team",
     "Perform an adversarial code audit on recent changes",

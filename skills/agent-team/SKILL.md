@@ -9,16 +9,16 @@ The **Autonomous Agent Team** plugin provides a disciplined, 6-role agent archit
 
 ## Team Roster & Responsibilities
 
-| Agent Handle | Role & Mandate | Default Model | Tool Access | Governing Standard |
+| Agent Handle | Role & Mandate | Recommended Routing Model | Tool Access | Governing Standard |
 | :--- | :--- | :--- | :--- | :--- |
-| **`@team-planner`** | **Lead Architect & Coordinator:** Task decomposition, Markdown plan/review/summary artifacts, explicit model routing, visual scrutiny gate. Never edits source code. | `inherit` (user-selected) | Artifacts Only / Dispatch | `planning-standards.md` |
-| **`@team-coder`** | **Software Engineer:** Implements complete production code contracts and runs targeted smoke/unit checks before handoff. | `Gemini Hydrogen (Medium)` | Authoring (Write/Edit) | `coding-standards.md` |
-| **`@team-modeler`** | **3D Asset Specialist:** Authors 3D meshes, topology, UVs, PBR materials, LODs, collision hulls, and Blender headless scripts. | `Gemini Hydrogen (Medium)` | Authoring (Write/Edit) | `modeling-standards.md` |
-| **`@team-test`** | **Adversarial Test Author:** Authors unit, integration, boundary, and negative-path test fixtures. Does not run full suites or edit production code. | `Gemini Hydrogen (Medium)` | Tests Only | `testing-standards.md` |
-| **`@team-qa`** | **Test Runner & Visual QA:** Independent full-suite runner, zero-warning gatekeeper, and visual artifact verifier. Passes **before** audit runs. | `Gemini Hydrogen (Low)` | Read-Only (Runner) | `testing-standards.md` |
-| **`@team-auditor`** | **Adversarial Auditor:** Read-only consolidated code + test reviewer. Runs **once after QA passes** (or as a focused delta re-audit on localized fixes). | `Gemini Hydrogen (High)` | Read-Only (No Write) | `audit-standards.md` |
+| **`@team-planner`** | **Lead Architect & Coordinator:** Task decomposition, Markdown plan/review/summary artifacts, explicit model routing, visual scrutiny gate. Never edits source code. | User-selected (no frontmatter `model:`) | Artifacts Only / Dispatch | `planning-standards.md` |
+| **`@team-coder`** | **Software Engineer:** Implements complete production code contracts and runs targeted smoke/unit checks before handoff. | `Gemini Helium (Medium)` / `Gemini Neon (Medium)` (or most recent equivalent) | Authoring (Write/Edit) | `coding-standards.md` |
+| **`@team-modeler`** | **3D Asset Specialist:** Authors 3D meshes, topology, UVs, PBR materials, LODs, collision hulls, and Blender headless scripts. | `Gemini Helium (Medium)` / `Gemini Neon (Medium)` (or most recent equivalent) | Authoring (Write/Edit) | `modeling-standards.md` |
+| **`@team-test`** | **Adversarial Test Author:** Authors unit, integration, boundary, and negative-path test fixtures. Does not run full suites or edit production code. | `Gemini Helium (Medium)` / `Gemini Neon (Medium)` (or most recent equivalent) | Tests Only | `testing-standards.md` |
+| **`@team-qa`** | **Test Runner & Visual QA:** Independent full-suite runner, zero-warning gatekeeper, and visual artifact verifier. Passes **before** audit runs. | `Gemini Helium (Low)` / `Gemini Neon (Low)` (or most recent equivalent) | Read-Only (Runner) | `testing-standards.md` |
+| **`@team-auditor`** | **Adversarial Auditor:** Read-only consolidated code + test reviewer. Runs **once after QA passes** (or as a focused delta re-audit on localized fixes). | `Gemini Helium (High)` / `Gemini Neon (High)` (or most recent equivalent) | Read-Only (No Write) | `audit-standards.md` |
 
-> **Explicit Model Selection:** `@team-planner` always passes an explicit, non-`inherit` `Model` parameter on `invoke_subagent` calls based on task complexity (using `Gemini Hydrogen` / `Gemini Carbon` / `Gemini Helium` / `Gemini Neon` / `flash_lite` / `flash` / `pro` tiers **or equivalent** as models evolve), unless the user explicitly asks to inherit their model.
+> **Explicit Model Selection:** `@team-planner` always passes an explicit, non-`inherit` `Model` parameter on `invoke_subagent` calls based on task complexity using **Helium, Neon, or the most recent equivalent models** (plus `flash_lite` / `flash` / `pro` tiers), unless the user explicitly asks to inherit their model. **Carbon, or a more recent equivalent**, should **ONLY** be used if explicitly allowed by the user.
 
 ---
 

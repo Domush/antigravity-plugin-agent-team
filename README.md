@@ -47,7 +47,7 @@ antigravity-plugin-agent-team/
 ├── package.json                # Project, test, and npm package configuration
 ├── CHANGELOG.md                # Release history and feature notes
 ├── assets/
-│   └── logo.svg                # High-contrast plugin icon
+│   └── icon.svg                # Rounded-badge plugin icon
 ├── agents/                     # Subagent persona definitions
 │   ├── team-planner.md
 │   ├── team-coder.md
