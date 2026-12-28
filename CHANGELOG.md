@@ -2,6 +2,11 @@
 
 All notable changes to `antigravity-plugin-agent-team` will be documented in this file.
 
+## [1.0.12] - 2026-12-27
+
+### Improvements
+- **Explicit Named Model & Thinking-Level Subagent Routing:** The lead planner specifies both an explicit named model and thinking level for every delegated subagent call—prohibiting ambiguous tier aliases and implicit inheritance—for predictable, complexity-matched reasoning across every workflow stage.
+
 ## [1.0.11] - 2026-12-27
 
 ### Improvements

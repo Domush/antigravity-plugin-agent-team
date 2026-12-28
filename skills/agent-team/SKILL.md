@@ -18,7 +18,7 @@ The **Autonomous Agent Team** plugin provides a disciplined, 6-role agent archit
 | **`@team-qa`** | **Test Runner & Visual QA:** Independent full-suite runner, zero-warning gatekeeper, and visual artifact verifier. Passes **before** audit runs. | `Gemini Helium (Low)` / `Gemini Neon (Low)` (or most recent equivalent) | Read-Only (Runner) | `testing-standards.md` |
 | **`@team-auditor`** | **Adversarial Auditor:** Read-only consolidated code + test reviewer. Runs **once after QA passes** (or as a focused delta re-audit on localized fixes). | `Gemini Helium (High)` / `Gemini Neon (High)` (or most recent equivalent) | Read-Only (No Write) | `audit-standards.md` |
 
-> **Explicit Model Selection:** `@team-planner` always passes an explicit, non-`inherit` `Model` parameter on `invoke_subagent` calls based on task complexity using **Helium, Neon, or the most recent equivalent models** (plus `flash_lite` / `flash` / `pro` tiers), unless the user explicitly asks to inherit their model. **Carbon, or a more recent equivalent**, should **ONLY** be used if explicitly allowed by the user.
+> **Explicit Model & Thinking-Level Selection:** `@team-planner` always passes an explicit named `Model` **with its explicit thinking level** (`(Low)`, `(Medium)`, `(High)`, or `(XHigh)`) on `invoke_subagent` calls based on task complexity using **Helium, Neon, or the most recent equivalent named models**, unless the user explicitly asks otherwise. Vague tier aliases (`flash`, `flash_lite` / `flash-lite`, `pro`) and `inherit` are prohibited. **Carbon, or a more recent equivalent**, should **ONLY** be used if explicitly allowed by the user.
 
 ---
 
@@ -35,7 +35,7 @@ The **Autonomous Agent Team** plugin provides a disciplined, 6-role agent archit
 For multi-step or multi-stage workflows (3+ steps/stages), `@team-planner` writes its plan artifact directly via `write_file`, initializes a live step checklist via `update_steps` (and phase summaries via `update_focus`), updates step states at each stage transition, and marks all steps `done` before the final response. Whenever waiting on dispatched subagents or background tasks, `@team-planner` sets a task-scaled one-shot `schedule` watchdog timer (with `TimerCondition` keyed to the subagent `conversationId`, re-arming remaining waits after parallel completions) instead of waiting indefinitely.
 
 ### Stage 1: Implementation
-- `@team-planner` spawns a **fresh** authoring specialist (`@team-coder` for software or `@team-modeler` for 3D assets) via `invoke_subagent` with an explicit non-`inherit` `Model` matched to task complexity.
+- `@team-planner` spawns a **fresh** authoring specialist (`@team-coder` for software or `@team-modeler` for 3D assets) via `invoke_subagent` with an explicit named `Model` and thinking level (never `inherit`, `flash`, `flash_lite` / `flash-lite`, or `pro`) matched to task complexity.
 - The specialist implements the complete contract, runs local build/lint and targeted smoke/unit checks on modified code (when tests already exist), and runs `node scripts/audit-gate.js -f "<files>"`.
 
 ### Stage 2: Test Authoring (when new/updated tests are needed)
