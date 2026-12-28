@@ -88,11 +88,14 @@ npx antigravity-plugin-agent-team install --workspace
 ### CLI Commands
 
 ```bash
-# Check installation status
+# Check installation status (including marketplace-managed installs)
 npx antigravity-plugin-agent-team status
 
-# Uninstall the plugin
+# Uninstall the standalone plugin
 npx antigravity-plugin-agent-team uninstall
+
+# Force a standalone global install even if a marketplace-managed copy exists
+npx antigravity-plugin-agent-team install --global --force
 ```
 
 ## Verification Gate

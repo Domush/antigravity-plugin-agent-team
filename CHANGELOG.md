@@ -2,6 +2,11 @@
 
 All notable changes to `antigravity-plugin-agent-team` will be documented in this file.
 
+## [Unreleased]
+
+### Improvements
+- **Marketplace-Aware CLI Install Safety:** The CLI automatically detects marketplace-managed global installations to report them accurately in `status`, prevent accidental duplicate global installs (with `--force` available when explicitly needed), guide users to the Plugins Manager during `uninstall`, and reliably forward arguments and exit codes in the `audit` command.
+
 ## [1.0.12] - 2026-12-27
 
 ### Improvements
