@@ -26,3 +26,5 @@ description: "Authoritative test engineering standards: unit, integration, and E
 6. **NO TEST MUTILATION:**
    - When a test reveals a bug in production code, NEVER weaken or alter the test assertion to force a green result.
    - Report the production bug clearly with expected vs. actual values for remediation by authoring specialists.
+7. **TEST AUDIT COMPLIANCE:**
+   - Suites are automatically rejected during audit if they contain hardcoded/magic fixtures that mask real bugs, shortcuts (skipped negative paths or bypassed real modules), duplicated script loaders/boilerplate, over-mocking across module/repo boundaries, or weak presence-only assertions. See `audit-standards.md` P0 item 5.

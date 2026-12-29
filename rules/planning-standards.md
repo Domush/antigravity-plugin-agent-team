@@ -46,6 +46,7 @@ description: "Lead architect planning protocols: proportional task scopes, artif
 7. **VISUAL & DELIVERABLE SCRUTINY GATE:**
    - Never declare a feature complete until deliverables pass all applicable stages.
    - For UI, frontend, and 3D modeling tasks, inspect generated visual captures, screenshots, or rendered images with `read_file`. Check for clipping, layout shifts, unrendered placeholders, or missing materials.
+   - **Reused Existing Modules & Pre-Compute Gate:** Every plan creating or modifying a pipeline or script must include a *"Reused Existing Modules"* section listing existing repository helpers and gates that will be imported (explicitly justifying any new parallel module), and must schedule the repository's real automated quality gate before expensive compute, render, or deploy steps.
 8. **BOUNDED WAIT & WATCHDOG TIMERS:**
    - Never yield into an indefinite wait after dispatching subagents (`invoke_subagent`, `send_message`) or launching background tasks (`run_command`, `run_workflow`), and never busy-poll status in repetitive loops.
    - **Task-Scaled Time Estimates:** Before yielding, estimate `DurationSeconds` from task scope and known build/test/render runtime:

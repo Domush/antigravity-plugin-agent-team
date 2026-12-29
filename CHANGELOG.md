@@ -2,9 +2,12 @@
 
 All notable changes to `antigravity-plugin-agent-team` will be documented in this file.
 
-## [Unreleased]
+## [1.0.13] - 2026-12-29
 
 ### Improvements
+- **Reuse & Pre-Compute Planning Gate:** Plans creating or modifying a pipeline or script must now include a *"Reused Existing Modules"* section listing reused helpers/gates (justifying any new parallel module) and schedule real automated quality gates before expensive compute, render, or deploy steps.
+- **Anti-Self-Review Audit Rule:** Cross-file audits now explicitly reject deliverables graded solely by an author-written checklist instead of real automated gates and independent verification against authoritative workspace rules and profiles.
+- **Mandatory 5-Point Test-Audit Rejection Criteria:** Adversarial audits and testing standards now enforce automatic `VERDICT: REJECT` triggers for hardcoded/magic fixtures masking bugs, shortcuts bypassing real modules or negative paths, duplicated script loaders/boilerplate, over-mocking across module/repo boundaries, and weak presence-only assertions.
 - **Marketplace-Aware CLI Install Safety:** The CLI automatically detects marketplace-managed global installations to report them accurately in `status`, prevent accidental duplicate global installs (with `--force` available when explicitly needed), guide users to the Plugins Manager during `uninstall`, and reliably forward arguments and exit codes in the `audit` command.
 
 ## [1.0.12] - 2026-12-27
